@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060E1F" />
+  <title>纳尼尼尼尼尼尼组 · NANI⁶ 团队主页</title>
+  <style>
+    :root {
+      --bg: #060E1F;
+      --bg-elev: #0C1830;
+      --surface: rgba(15, 29, 56, 0.72);
+      --surface-solid: #10203E;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(6, 214, 160, 0.35);
+      --teal: #06D6A0;
+      --teal-soft: rgba(6, 214, 160, 0.14);
+      --orange: #FF6B35;
+      --orange-soft: rgba(255, 107, 53, 0.16);
+      --gold: #FBBF24;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-glow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(900px 540px at 12% -5%, rgba(6, 214, 160, 0.14), transparent 60%),
+        radial-gradient(800px 500px at 90% 8%, rgba(255, 107, 53, 0.13), transparent 58%),
+        radial-gradient(700px 600px at 50% 88%, rgba(6, 214, 160, 0.08), transparent 65%),
+        var(--bg);
+    }
+
+    /* Subtle grid background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 88%);
+      pointer-events: none;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 14, 31, 0.76);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(6, 214, 160, 0.45);
+      box-shadow: 0 0 18px rgba(6, 214, 160, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #0EA5E9);
+      color: #031522;
+      box-shadow: 0 8px 24px rgba(6, 214, 160, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(6, 214, 160, 0.42);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), #F59E0B);
+      color: #1A0B02;
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 107, 53, 0.45);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(6, 214, 160, 0.3);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5.4vw, 60px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #FFFFFF 10%, var(--teal) 52%, var(--orange) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 500px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(120deg, #fff, var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .metric-val.orange {
+      background: linear-gradient(120deg, #fff, var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Logo Showcase */
+    .logo-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-aura {
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(6, 214, 160, 0.38), rgba(255, 107, 53, 0.35), rgba(14, 165, 233, 0.3), rgba(6, 214, 160, 0.38));
+      filter: blur(42px);
+      animation: spinSlow 16s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .logo-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      border-radius: 32px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.25s ease;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .logo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 22, 45, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-tag.top-left {
+      top: -12px;
+      left: 8px;
+      color: var(--teal);
+      border-color: rgba(6, 214, 160, 0.4);
+    }
+
+    .floating-tag.bottom-right {
+      bottom: -12px;
+      right: 8px;
+      color: var(--orange);
+      border-color: rgba(255, 107, 53, 0.4);
+    }
+
+    /* Section Header */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    /* NANI Decoder Interactive Strip */
+    .decoder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .nani-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 20px;
+      align-items: center;
+    }
+
+    .char-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .char-pill .big {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .char-pill .small {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .char-pill.root {
+      background: linear-gradient(135deg, rgba(6, 214, 160, 0.16), rgba(14, 165, 233, 0.12));
+      border-color: rgba(6, 214, 160, 0.4);
+    }
+
+    .char-pill.active,
+    .char-pill:hover {
+      transform: translateY(-3px);
+      border-color: var(--teal);
+      background: rgba(6, 214, 160, 0.15);
+      box-shadow: 0 10px 24px rgba(6, 214, 160, 0.18);
+    }
+
+    .char-pill.orange-accent.active,
+    .char-pill.orange-accent:hover {
+      border-color: var(--orange);
+      background: rgba(255, 107, 53, 0.16);
+      box-shadow: 0 10px 24px rgba(255, 107, 53, 0.2);
+    }
+
+    .decoder-detail {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(6, 14, 31, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .decoder-detail-text {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .decoder-detail-text span {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    /* Members Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .member-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .member-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      opacity: 0.7;
+    }
+
+    .member-card.orange-card::before {
+      background: linear-gradient(90deg, var(--orange), transparent);
+    }
+
+    .member-card.featured-leader {
+      border-color: rgba(251, 191, 36, 0.35);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.08), rgba(15, 29, 56, 0.78) 45%);
+    }
+
+    .member-card.featured-leader::before {
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      opacity: 1;
+    }
+
+    .member-card.featured-tech {
+      border-color: rgba(6, 214, 160, 0.38);
+      background: linear-gradient(160deg, rgba(6, 214, 160, 0.09), rgba(15, 29, 56, 0.78) 45%);
+    }
+
+    .member-card.featured-tech::before {
+      background: linear-gradient(90deg, var(--teal), var(--orange));
+      opacity: 1;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .avatar.teal {
+      background: linear-gradient(135deg, #0BB88E, #059669);
+    }
+
+    .avatar.orange {
+      background: linear-gradient(135deg, #FF7A2F, #EA580C);
+    }
+
+    .member-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .member-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .member-name {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .role-badge.leader {
+      background: rgba(251, 191, 36, 0.18);
+      color: #FDE68A;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .role-badge.tech {
+      background: rgba(6, 214, 160, 0.18);
+      color: #6EE7B7;
+      border: 1px solid rgba(6, 214, 160, 0.42);
+    }
+
+    .member-subrole {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .member-desc {
+      font-size: 14px;
+      color: #CBD5E1;
+      flex: 1;
+    }
+
+    .member-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .member-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nani-index {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .boost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .boost-btn:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .boost-btn.pop {
+      transform: scale(1.12);
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: #FDBA74;
+    }
+
+    /* Vision & Interactive Cheer Stage */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .vision-box {
+      background: linear-gradient(145deg, rgba(6, 214, 160, 0.12), rgba(15, 29, 56, 0.85));
+      border: 1px solid rgba(6, 214, 160, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .vision-quote {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    .vision-quote em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .vision-quote strong {
+      color: var(--orange);
+    }
+
+    .slogan-en {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .cheer-box {
+      background: linear-gradient(145deg, rgba(255, 107, 53, 0.13), rgba(15, 29, 56, 0.88));
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cheer-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cheer-line {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(6, 14, 31, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .cheer-line .speaker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .cheer-line .words {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .cheer-line.lit {
+      transform: scale(1.02);
+      border-color: var(--teal);
+      background: rgba(6, 214, 160, 0.16);
+      box-shadow: 0 0 28px rgba(6, 214, 160, 0.25);
+    }
+
+    .cheer-line.lit-orange {
+      transform: scale(1.03);
+      border-color: var(--orange);
+      background: rgba(255, 107, 53, 0.2);
+      box-shadow: 0 0 32px rgba(255, 107, 53, 0.32);
+    }
+
+    .cheer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cheer-count {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cheer-count strong {
+      color: var(--orange);
+      font-size: 18px;
+    }
+
+    /* Rules Bento Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(6, 214, 160, 0.35);
+    }
+
+    .rule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rule-letter {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(6, 214, 160, 0.3);
+    }
+
+    .rule-card:nth-child(even) .rule-letter {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border-color: rgba(255, 107, 53, 0.32);
+    }
+
+    .rule-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .rule-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .rule-en {
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 600;
+      margin-top: -6px;
+    }
+
+    .rule-card:nth-child(even) .rule-en {
+      color: var(--orange);
+    }
+
+    .rule-body {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .device-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(12, 24, 48, 0.94);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Confetti particles */
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 99;
+      animation: confettiFall 1.3s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.3); opacity: 0; }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta {
+        justify-content: center;
+      }
+      .hero-metrics {
+        margin: 0 auto;
+      }
+      .members-grid,
+      .rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .vision-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .nav-inner {
+        height: 60px;
+      }
+      .brand-title {
+        font-size: 14px;
+      }
+      .btn-hide-mobile {
+        display: none;
+      }
+      .hero {
+        padding: 36px 0 28px;
+      }
+      .logo-card {
+        max-width: 280px;
+        border-radius: 24px;
+        padding: 10px;
+      }
+      .logo-card img {
+        border-radius: 16px;
+      }
+      .floating-tag {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+      section {
+        padding: 36px 0;
+      }
+      .members-grid,
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+      .decoder-card,
+      .vision-box,
+      .cheer-box {
+        padding: 20px;
+      }
+      .char-pill {
+        min-width: calc(25% - 8px);
+        padding: 10px 6px;
+      }
+      .char-pill .big {
+        font-size: 20px;
+      }
+      .hero-metrics {
+        gap: 8px;
+      }
+      .metric-card {
+        padding: 12px 10px;
+      }
+      .metric-val {
+        font-size: 20px;
+      }
+    }
+
+    /* Print as clean A4 Plan */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #060E1F !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .navbar, .bg-grid, #bg-canvas, .hero-cta, .boost-btn, .cheer-controls, .toast {
+        display: none !important;
+      }
+      section, .hero {
+        padding: 14px 0 !important;
+        page-break-inside: avoid;
+      }
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.7fr !important;
+        text-align: left !important;
+      }
+      .logo-card {
+        max-width: 180px !important;
+      }
+      .members-grid, .rules-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+      .vision-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.jpg" alt="NANI⁶ LOGO" />
+        <div class="brand-text">
+          <span class="brand-title">纳尼尼尼尼尼尼组</span>
+          <span class="brand-sub">NANI⁶ · AI 训战特攻队</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#story">队名解码</a>
+        <a href="#members">团队成员</a>
+        <a href="#vision">愿景队呼</a>
+        <a href="#rules">六条军规</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm btn-hide-mobile" onclick="window.print()">🖨️ A4方案</button>
+        <button class="btn btn-orange btn-sm" onclick="triggerCheer(true)">⚡ 一键队呼</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="dot"></span>
+            AI 训战营 · 6人全能战队 · PC &amp; 手机自适应
+          </div>
+          <h1 class="hero-title">
+            <span class="gradient-text">纳尼尼尼尼尼尼组</span>
+          </h1>
+          <p class="hero-subtitle">
+            <strong>「纳」</strong>海纳百川，<strong>六个「尼」</strong>对应六位好奇心爆棚的伙伴。我们用 AI 打破常规，专做让人脱口而出 <strong>“纳尼？！这也行？！”</strong> 的硬核作品。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#members">👥 认识 6 位成员</a>
+            <button class="btn btn-orange" onclick="triggerCheer(true)">🎤 现场发起队呼</button>
+            <button class="btn btn-ghost" onclick="window.print()">📄 导出 A4 方案</button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-val">6 人</div>
+              <div class="metric-label">六个「尼」同频共振</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val orange">NANI⁶</div>
+              <div class="metric-label">好奇心 × AI 闪电</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">100%</div>
+              <div class="metric-label">AI 工具链全流程驱动</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-aura"></div>
+          <div class="logo-card" id="logoCard">
+            <div class="floating-tag top-left">✦ 问号 × AI 闪电</div>
+            <img src="assets/logo.jpg" alt="纳尼尼尼尼尼尼组 团队LOGO" />
+            <div class="floating-tag bottom-right">⬡ 6 颗星轨节点</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story / Interactive Decoder -->
+    <section id="story">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">BRAND IDENTITY · 品牌释义</div>
+            <h2 class="section-title">为什么叫「纳尼尼尼尼尼尼组」？</h2>
+          </div>
+          <p class="section-desc">点击下方每一个字，解码我们的队名彩蛋与 6 位成员专属密码。</p>
+        </div>
+
+        <div class="decoder-card">
+          <div class="nani-pills" id="naniPills">
+            <button class="char-pill root active" data-idx="0">
+              <span class="big">纳</span>
+              <span class="small">海纳AI</span>
+            </button>
+            <button class="char-pill" data-idx="1">
+              <span class="big">尼¹</span>
+              <span class="small">赵芷萱</span>
+            </button>
+            <button class="char-pill" data-idx="2">
+              <span class="big">尼²</span>
+              <span class="small">苗悦</span>
+            </button>
+            <button class="char-pill" data-idx="3">
+              <span class="big">尼³</span>
+              <span class="small">彭柯文</span>
+            </button>
+            <button class="char-pill orange-accent" data-idx="4">
+              <span class="big">尼⁴</span>
+              <span class="small">孙家栋</span>
+            </button>
+            <button class="char-pill orange-accent" data-idx="5">
+              <span class="big">尼⁵</span>
+              <span class="small">毕天一</span>
+            </button>
+            <button class="char-pill" data-idx="6">
+              <span class="big">尼⁶</span>
+              <span class="small">张袁瑞</span>
+            </button>
+          </div>
+          <div class="decoder-detail">
+            <div class="decoder-detail-text" id="decoderText">
+              <span>【纳 · 海纳百川】</span>吸纳前沿 AI 工具与多元灵感，把奇思妙想快速转化为可落地、可访问的实战成果。
+            </div>
+            <span class="tag">LOGO 寓意：青绿理性 × 活力橙光</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section id="members">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">TEAM ROSTER · 成员矩阵</div>
+            <h2 class="section-title">6 人核心阵容与分工</h2>
+          </div>
+          <p class="section-desc">组长定方向、技术支持做引擎、创意产品汇报运营全链路闭环。点击卡片底部可为 TA 充能！</p>
+        </div>
+
+        <div class="members-grid">
+          <!-- 1. 赵芷萱 组长 -->
+          <article class="member-card featured-leader">
+            <div class="member-top">
+              <div class="avatar teal">赵</div>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <span class="member-name">赵芷萱</span>
+                  <span class="role-badge leader">👑 组长</span>
+                </div>
+                <div class="member-subrole">总控舵手 · 目标决策 · 协同统筹</div>
+              </div>
+            </div>
+            <p class="member-desc">把握全局方向与时间节点，统筹任务拆解与分工协同，是「纳尼尼尼尼尼尼组」的定海神针。</p>
+            <div class="member-tags">
+              <span class="tag">战略统筹</span>
+              <span class="tag">节奏把控</span>
+              <span class="tag">领呼担当</span>
+            </div>
+            <div class="member-foot">
+              <span class="nani-index">NANI #01</span>
+              <button class="boost-btn" onclick="boostMember(this, '赵芷萱')">⚡ 充能 <span class="cnt">18</span></button>
+            </div>
+          </article>
+
+          <!-- 2. 苗悦 技术支持 -->
+          <article class="member-card featured-tech">
+            <div class="member-top">
+              <div class="avatar teal">苗</div>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <span class="member-name">苗悦</span>
+                  <span class="role-badge tech">⚡ 技术支持</span>
+                </div>
+                <div class="member-subrole">AI 工具链 · 网站开发 · 线上部署</div>
+              </div>
+            </div>
+            <p class="member-desc">驾驭前沿 AI 工具与开发平台，负责团队主页搭建、多端适配与技术攻坚，让创意秒变现实。</p>
+            <div class="member-tags">
+              <span class="tag">AI 赋能</span>
+              <span class="tag">全栈实现</span>
+              <span class="tag">排障救火</span>
+            </div>
+            <div class="member-foot">
+              <span class="nani-index">NANI #02</span>
+              <button class="boost-btn" onclick="boostMember(this, '苗悦')">⚡ 充能 <span class="cnt">22</span></button>
+            </div>
+          </article>
+
+          <!-- 3. 彭柯文 -->
+          <article class="member-card">
+            <div class="member-top">
+              <div class="avatar teal">彭</div>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <span class="member-name">彭柯文</span>
+                  <span class="role-badge">🎨 创意策划</span>
+                </div>
+                <div class="member-subrole">品牌故事 · 脑洞文案 · 视觉共创</div>
+              </div>
+            </div>
+            <p class="member-desc">点子永动机！负责团队故事包装、标语创意与内容打磨，让每个想法都自带记忆点与传播力。</p>
+            <div class="member-tags">
+              <span class="tag">创意发散</span>
+              <span class="tag">文案鬼才</span>
+              <span class="tag">视觉审美</span>
+            </div>
+            <div class="member-foot">
+              <span class="nani-index">NANI #03</span>
+              <button class="boost-btn" onclick="boostMember(this, '彭柯文')">⚡ 充能 <span class="cnt">15</span></button>
+            </div>
+          </article>
+
+          <!-- 4. 孙家栋 -->
+          <article class="member-card orange-card">
+            <div class="member-top">
+              <div class="avatar orange">孙</div>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <span class="member-name">孙家栋</span>
+                  <span class="role-badge">🧩 产品设计</span>
+                </div>
+                <div class="member-subrole">方案架构 · 交互体验 · 原型打磨</div>
+              </div>
+            </div>
+            <p class="member-desc">擅长把模糊想法结构化，负责梳理产品逻辑、页面信息架构与交互细节，让体验丝滑顺手。</p>
+            <div class="member-tags">
+              <span class="tag">结构思维</span>
+              <span class="tag">交互体验</span>
+              <span class="tag">需求拆解</span>
+            </div>
+            <div class="member-foot">
+              <span class="nani-index">NANI #04</span>
+              <button class="boost-btn" onclick="boostMember(this, '孙家栋')">⚡ 充能 <span class="cnt">16</span></button>
+            </div>
+          </article>
+
+          <!-- 5. 毕天一 -->
+          <article class="member-card orange-card">
+            <div class="member-top">
+              <div class="avatar orange">毕</div>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <span class="member-name">毕天一</span>
+                  <span class="role-badge">🎤 展示汇报</span>
+                </div>
+                <div class="member-subrole">PPT 叙事 · 路演表达 · 气场控场</div>
+              </div>
+            </div>
+            <p class="member-desc">负责团队介绍 PPT 逻辑编排与现场路演呈现，用高感染力的表达把团队亮点精准传递给全场。</p>
+            <div class="member-tags">
+              <span class="tag">叙事编排</span>
+              <span class="tag">路演呈现</span>
+              <span class="tag">氛围担当</span>
+            </div>
+            <div class="member-foot">
+              <span class="nani-index">NANI #05</span>
+              <button class="boost-btn" onclick="boostMember(this, '毕天一')">⚡ 充能 <span class="cnt">17</span></button>
+            </div>
+          </article>
+
+          <!-- 6. 张袁瑞 -->
+          <article class="member-card">
+            <div class="member-top">
+              <div class="avatar teal">张</div>
+              <div class="member-meta">
+                <div class="member-name-row">
+                  <span class="member-name">张袁瑞</span>
+                  <span class="role-badge">🛡️ 质量运营</span>
+                </div>
+                <div class="member-subrole">成品验收 · 多端测试 · 平台协同</div>
+              </div>
+            </div>
+            <p class="member-desc">守好交付最后一道防线，负责 PC/手机端兼容性检查、文档沉淀与训战平台团队资料维护。</p>
+            <div class="member-tags">
+              <span class="tag">细节验收</span>
+              <span class="tag">多端测试</span>
+              <span class="tag">高效协同</span>
+            </div>
+            <div class="member-foot">
+              <span class="nani-index">NANI #06</span>
+              <button class="boost-btn" onclick="boostMember(this, '张袁瑞')">⚡ 充能 <span class="cnt">15</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Cheer -->
+    <section id="vision">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">VISION &amp; CHANT · 愿景与队呼</div>
+            <h2 class="section-title">团队愿景与现场互动队呼</h2>
+          </div>
+          <p class="section-desc">好奇是起点，惊艳是结果。点击按钮可触发路演现场队呼节奏！</p>
+        </div>
+
+        <div class="vision-grid">
+          <div class="vision-box">
+            <div>
+              <div class="section-kicker" style="margin-bottom:12px;">OUR VISION · 团队愿景</div>
+              <p class="vision-quote">
+                以<em>「纳尼？」</em>式的好奇心探索未知，用 AI 把不可能变成<strong>「居然真行！」</strong>
+              </p>
+            </div>
+            <div>
+              <div class="slogan-en">STAY CURIOUS · BUILD THE UNEXPECTED</div>
+              <p style="font-size:14px; color:var(--text-muted); margin-top:8px;">
+                口号：六人同心，AI 破局，惊艳全场！
+              </p>
+            </div>
+          </div>
+
+          <div class="cheer-box">
+            <div>
+              <div class="section-kicker" style="color:var(--orange); margin-bottom:12px;">INTERACTIVE CHEER · 互动队呼</div>
+              <div class="cheer-lines">
+                <div class="cheer-line" id="cheerLead">
+                  <div class="speaker">👑 组长领呼（赵芷萱）</div>
+                  <div class="words">“纳尼尼尼尼尼尼——！”</div>
+                </div>
+                <div class="cheer-line" id="cheerAll">
+                  <div class="speaker">🔥 全员齐呼（6人合体）</div>
+                  <div class="words">“六人同心，AI 破局，纳尼？太强啦！”</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cheer-controls">
+              <button class="btn btn-orange" onclick="triggerCheer(false)">⚡ 播放队呼节奏</button>
+              <div class="cheer-count">全网应援热度：<strong id="cheerTotal">666</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section id="rules">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">TEAM CHARTER · 内部管理规则</div>
+            <h2 class="section-title">NANI 六条军规 / 团队约定</h2>
+          </div>
+          <p class="section-desc">极简、高效、零内耗——保证我们在限时训战中始终跑在最前面。</p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-head">
+              <div class="rule-letter">N</div>
+              <span class="rule-num">RULE 01</span>
+            </div>
+            <div class="rule-title">大胆发问，拒绝沉默</div>
+            <div class="rule-en">No Silence</div>
+            <p class="rule-body">没有“蠢问题”，任何灵光乍现第一时间抛出；头脑风暴先发散再收敛，绝不冷场。</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-head">
+              <div class="rule-letter">A</div>
+              <span class="rule-num">RULE 02</span>
+            </div>
+            <div class="rule-title">AI 优先，工具提效</div>
+            <div class="rule-en">AI First</div>
+            <p class="rule-body">能用 AI 工具提效绝不低效手搓；遇到技术或工具卡点，第一时间联动技术支持破冰。</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-head">
+              <div class="rule-letter">N</div>
+              <span class="rule-num">RULE 03</span>
+            </div>
+            <div class="rule-title">快闪同步，节奏明确</div>
+            <div class="rule-en">Neat Sync</div>
+            <p class="rule-body">组长把控时间线，关键节点短平快对齐进度，及时暴露风险，杜绝返工与信息孤岛。</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-head">
+              <div class="rule-letter">I</div>
+              <span class="rule-num">RULE 04</span>
+            </div>
+            <div class="rule-title">成品导向，先跑再优</div>
+            <div class="rule-en">Impact Driven</div>
+            <p class="rule-body">先出可展示、可访问的最小可用版本（MVP），再做视觉与体验精修，确保按时高质量交付。</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-head">
+              <div class="rule-letter">6</div>
+              <span class="rule-num">RULE 05</span>
+            </div>
+            <div class="rule-title">六人同心，互补托底</div>
+            <div class="rule-en">6-in-1 Synergy</div>
+            <p class="rule-body">分工明确但不设边界，先完成任务的伙伴主动补位支援；荣誉共享，难题共担。</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-head">
+              <div class="rule-letter">⚡</div>
+              <span class="rule-num">RULE 06</span>
+            </div>
+            <div class="rule-title">快乐训战，严禁内耗</div>
+            <div class="rule-en">Joy &amp; Vibe</div>
+            <p class="rule-body">保持松弛感与幽默感，对事不对人，把每一次限时挑战都打成高燃团队名场面！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="device-pill">💻 PC + 📱 手机自适应 · 🖨️ 支持一键打印 A4 方案</div>
+      <div><strong style="color:var(--text);">纳尼尼尼尼尼尼组（NANI⁶）</strong> · 赵芷萱 · 苗悦 · 彭柯文 · 孙家栋 · 毕天一 · 张袁瑞</div>
+      <div style="color:var(--text-dim);">Built with AI · Stay Curious, Build the Unexpected.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 1. NANI Decoder Interactive Data
+    const decoderData = [
+      '<span>【纳 · 海纳百川】</span>吸纳前沿 AI 工具与多元灵感，把奇思妙想快速转化为可落地、可访问的实战成果。',
+      '<span>【尼¹ · 赵芷萱（组长）】</span>团队主心骨，统筹全局、把控时间节奏、拍板关键方向，带领全队稳健冲刺。',
+      '<span>【尼² · 苗悦（技术支持）】</span>硬核技术引擎，负责 AI 工具链选型、响应式网站开发部署与实时技术排障。',
+      '<span>【尼³ · 彭柯文（创意策划）】</span>脑洞制造机，用鲜活的故事、标语与视觉创意赋予团队独一无二的记忆点。',
+      '<span>【尼⁴ · 孙家栋（产品设计）】</span>逻辑建筑师，将发散创意梳理成清晰的产品架构与丝滑的交互体验。',
+      '<span>【尼⁵ · 毕天一（展示汇报）】</span>舞台控场王，打造高感染力的 PPT 叙事与现场路演，一开口就赢得满堂喝彩。',
+      '<span>【尼⁶ · 张袁瑞（质量运营）】</span>品质守护者，严把 PC/手机多端体验与交付细节，保障训战平台高效协同。'
+    ];
+
+    const pills = document.querySelectorAll('#naniPills .char-pill');
+    const decoderText = document.getElementById('decoderText');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        decoderText.innerHTML = decoderData[Number(pill.dataset.idx)];
+      });
+    });
+
+    // 2. Member Energy Boost
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function boostMember(btn, name) {
+      const cntEl = btn.querySelector('.cnt');
+      cntEl.textContent = Number(cntEl.textContent) + 1;
+      btn.classList.remove('pop');
+      void btn.offsetWidth;
+      btn.classList.add('pop');
+      setTimeout(() => btn.classList.remove('pop'), 350);
+      const rect = btn.getBoundingClientRect();
+      spawnConfetti(rect.left + rect.width / 2, rect.top, 12);
+      showToast(`⚡ 已为「${name}」注入 NANI 能量！`);
+    }
+
+    // 3. Interactive Cheer Stage
+    let cheerTotal = 666;
+    function triggerCheer(scrollToSection) {
+      if (scrollToSection) {
+        document.getElementById('vision').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const lead = document.getElementById('cheerLead');
+      const all = document.getElementById('cheerAll');
+      const totalEl = document.getElementById('cheerTotal');
+
+      lead.classList.remove('lit');
+      all.classList.remove('lit-orange');
+
+      setTimeout(() => {
+        lead.classList.add('lit');
+        showToast('👑 组长领呼：纳尼尼尼尼尼尼——！');
+      }, 120);
+
+      setTimeout(() => {
+        lead.classList.remove('lit');
+        all.classList.add('lit-orange');
+        cheerTotal += 6;
+        totalEl.textContent = cheerTotal;
+        spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 42);
+        showToast('🔥 全员齐呼：六人同心，AI 破局，纳尼？太强啦！');
+      }, 1150);
+
+      setTimeout(() => {
+        all.classList.remove('lit-orange');
+      }, 3200);
+    }
+
+    // 4. Confetti burst
+    function spawnConfetti(x, y, count) {
+      const colors = ['#06D6A0', '#FF6B35', '#FBBF24', '#38BDF8', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 60 + Math.random() * 140;
+        el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * dist - 40 + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+      }
+    }
+
+    // 5. Ambient 6-node constellation background
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = window.innerWidth < 640 ? 12 : 24;
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: i % 4 === 0 ? 2.8 : 1.8,
+        color: i % 3 === 0 ? '#FF6B35' : '#06D6A0'
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(6, 214, 160, ${(1 - dist / 145) * 0.14})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animate();
+  </script>
+</body>
+</html>
